@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketing Data Automation — Early Access</title>
+    <style>
+        :root { --bg: #0f172a; --card: #1e293b; --text: #e2e8f0; --muted: #94a3b8; --accent: #8b5cf6; --accent-hover: #7c3aed; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
+        header { padding: 3rem 0; text-align: center; }
+        h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+        h2 { font-size: 1.75rem; font-weight: 700; margin-bottom: 1rem; }
+        .subtitle { color: var(--muted); font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem; }
+        .section { padding: 3rem 0; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 2rem; }
+        .card { background: var(--card); border-radius: 12px; padding: 1.5rem; border: 1px solid #334155; }
+        .card h3 { margin-bottom: 0.75rem; font-size: 1.1rem; }
+        .check { color: #22c55e; margin-right: 0.5rem; }
+        .waitlist-section { text-align: center; padding: 4rem 0; background: linear-gradient(180deg, transparent, rgba(139,92,246,0.1)); }
+        .waitlist-form { display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem; }
+        .waitlist-form input { padding: 0.875rem 1rem; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; font-size: 1rem; min-width: 280px; }
+        .waitlist-form button { padding: 0.875rem 1.5rem; border-radius: 8px; border: none; background: var(--accent); color: white; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .waitlist-form button:hover { background: var(--accent-hover); }
+        .privacy { color: var(--muted); font-size: 0.875rem; margin-top: 1rem; }
+        .form-message { margin-top: 0.75rem; font-size: 0.95rem; min-height: 1.2em; }
+        footer { text-align: center; padding: 2rem 0; color: var(--muted); font-size: 0.875rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Marketing Data, Unified</h1>
+            <p class="subtitle">Stop toggling between dashboards. Get all your marketing data in one place — automatically updated, every day.</p>
+        </header>
+        
+        <section class="section">
+            <h2>The Problem</h2>
+            <div class="grid">
+                <div class="card"><h3>🔗 Too Many Platforms</h3><p>Google Analytics, Meta Ads, LinkedIn, Mailchimp — each has its own report. You spend hours copying data between spreadsheets.</p></div>
+                <div class="card"><h3>⏰ Wasted Hours</h3><p>Marketing managers spend 5+ hours/week just pulling reports. That's 20+ hours/month lost to manual data entry.</p></div>
+                <div class="card"><h3>📊 Inconsistent Data</h3><p>Numbers don't match across platforms. Which one is right? You never know — and neither does your boss.</p></div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2>The Solution</h2>
+            <div class="grid">
+                <div class="card"><h3><span class="check">✓</span> Unified Dashboard</h3><p>All your marketing channels in one view. No more tab switching.</p></div>
+                <div class="card"><h3><span class="check">✓</span> Automated Updates</h3><p>Data refreshes automatically. Every morning, your report is ready.</p></div>
+                <div class="card"><h3><span class="check">✓</span> Custom Reports</h3><p>Build the exact report you need. Export to PDF or share live links.</p></div>
+                <div class="card"><h3><span class="check">✓</span> Starts at $49/mo</h3><p>A fraction of the cost of a marketing analyst. Cancel anytime.</p></div>
+            </div>
+        </section>
+        
+        <section class="waitlist-section" id="waitlist">
+            <h2>Get Early Access — Lock In Founding Member Pricing</h2>
+            <p>Join now and lock in <strong>$49/month</strong> forever. After launch, pricing goes to $79/month.</p>
+            <form class="waitlist-form native-signup-form" onsubmit="return atlasSignupSubmit(this)">
+                <input type="hidden" name="experiment" value="marketing-reporting">
+                <input type="hidden" name="source" value="marketing-reporting">
+                <input type="hidden" name="pricing" value="$49-launch-$79-normal">
+                <input type="hidden" name="cta" value="waitlist">
+                <input type="hidden" name="page_url" value="">
+                <input type="email" name="email" placeholder="Enter your email" required>
+                <button type="submit">Join Waitlist</button>
+            </form>
+            <p class="form-message" aria-live="polite"></p>
+            <p class="privacy">We respect your privacy. Unsubscribe anytime.</p>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2026. Built for marketers who want to focus on strategy, not data entry.</p>
+        </div>
+    </footer>
+<script>
+(function(){
+  function randomId(){ return 'signup_target_' + Math.random().toString(36).slice(2); }
+  window.atlasSignupMap = window.atlasSignupMap || {};
+  window.atlasSignupInit = function(form){
+    if (!form || form.dataset.signupReady === '1') return;
+    form.dataset.signupReady = '1';
+    const iframeName = randomId();
+    const iframe = document.createElement('iframe');
+    iframe.name = iframeName;
+    iframe.style.display = 'none';
+    document.body.appendChild(iframe);
+    form.target = iframeName;
+    form.action = 'https://atlas-signups-worker.business-risc.workers.dev/api/signup';
+    form.method = 'POST';
+    const pageField = form.querySelector('input[name="page_url"]');
+    if (pageField) pageField.value = window.location.href;
+    window.atlasSignupMap[iframeName] = form;
+  };
+  window.atlasSignupSubmit = function(form){
+    window.atlasSignupInit(form);
+    const msg = form.parentElement.querySelector('.form-message') || form.nextElementSibling;
+    const button = form.querySelector('button[type="submit"]');
+    if (button) { button.disabled = true; button.textContent = 'Submitting...'; }
+    if (msg) { msg.textContent = 'Submitting...'; msg.style.color = '#94a3b8'; }
+    return true;
+  };
+  window.addEventListener('message', function(e){
+    if (!e.data || (e.data.type !== 'atlas-signup-success' && e.data.type !== 'atlas-signup-error')) return;
+    const frames = Object.keys(window.atlasSignupMap || {});
+    frames.forEach(function(name){
+      const form = window.atlasSignupMap[name];
+      if (!form) return;
+      const msg = form.parentElement.querySelector('.form-message') || form.nextElementSibling;
+      const button = form.querySelector('button[type="submit"]');
+      if (e.data.type === 'atlas-signup-success') {
+        form.reset();
+        const pageField = form.querySelector('input[name="page_url"]');
+        if (pageField) pageField.value = window.location.href;
+        if (msg) { msg.textContent = "Thanks — you're on the waitlist."; msg.style.color = '#86efac'; }
+      } else {
+        if (msg) { msg.textContent = 'Something went wrong. Please try again.'; msg.style.color = '#fca5a5'; }
+      }
+      if (button) { button.disabled = false; button.textContent = 'Join Waitlist'; }
+    });
+  });
+  document.querySelectorAll('.native-signup-form').forEach(function(form){ window.atlasSignupInit(form); });
+})();
+</script>
+</body>
+</html>
